@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VSBCETC FAQ Chatbot</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+body{background:#eef2ff;display:flex;justify-content:center;padding:15px}
+.box{width:100%;max-width:450px;background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.15)}
+.head{background:#4f46e5;color:#fff;padding:18px;text-align:center}
+.head h2{font-size:20px}.head p{font-size:13px;opacity:.9;margin-top:4px}
+.chat{height:480px;overflow-y:auto;padding:15px;display:flex;flex-direction:column;gap:10px;background:#f8fafc}
+.msg{max-width:85%;padding:10px 14px;border-radius:15px;font-size:14px;line-height:1.5}
+.bot{background:#fff;border:1px solid #e2e8f0;align-self:flex-start;border-bottom-left-radius:4px}
+.user{background:#4f46e5;color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.quick{display:flex;flex-wrap:wrap;gap:6px;padding:10px;border-top:1px solid #eee}
+.quick button{border:1px solid #c7d2fe;background:#eef2ff;color:#4338ca;padding:6px 10px;border-radius:20px;font-size:12px;cursor:pointer}
+.input{display:flex;padding:12px;gap:8px;border-top:1px solid #eee}
+.input input{flex:1;padding:12px;border:1px solid #ddd;border-radius:25px;outline:none}
+.input button{background:#4f46e5;color:#fff;border:none;width:45px;height:45px;border-radius:50%;font-size:18px;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="box">
+<div class="head"><h2>VSBCETC Assistant</h2><p>VSB College of Engineering Technical Campus | Coimbatore</p></div>
+<div class="chat" id="chat"></div>
+<div class="quick" id="quick"></div>
+<div class="input"><input id="inp" placeholder="Ask about admission, fees, hostel..."><button onclick="send()">Send</button></div>
+</div>
+<script>
+const faqs=[
+{k:["hi","hello","hey"],a:"Hello! Welcome to VSBCETC. Ask me about Admission, Courses, Fees, Hostel, Placement."},
+{k:["admission","join","apply","eligibility"],a:"For Admission, you need 12th Pass with Maths, Physics, Chemistry. Apply through TNEA Counselling or Management Quota. Contact: 0422-1234567."},
+{k:["course","department","branch","b.e","b.tech"],a:"We offer B.E - CSE, ECE, EEE, Mech, Civil and B.Tech - AI & DS, IT. CSE and AI & DS are most popular."},
+{k:["fees","fee","cost","payment"],a:"Fees: Govt Quota approx Rs. 50,000/year, Management Quota approx Rs. 85,000/year. Scholarship available for first graduates."},
+{k:["hostel","stay","room"],a:"Yes, Separate Hostel for Boys & Girls. Hostel Fees approx Rs. 65,000/year including food. WiFi, Gym available."},
+{k:["placement","job","package","salary","company"],a:"Placement is very good! 90%+ placed. Top companies: TCS, Infosys, Wipro, Zoho. Highest package: 12 LPA, Average: 4.5 LPA."},
+{k:["location","where","address"],a:"VSBCETC is located at Kinathukadavu, Coimbatore, Tamil Nadu. Near Pollachi Road."},
+{k:["timing","college time","hours"],a:"College Timing: 9:00 AM to 4:30 PM, Monday to Friday. Saturday is holiday (except special classes)."},
+{k:["transport","bus"],a:"Yes, College buses available from Coimbatore, Pollachi, Tiruppur, Palakkad. Bus fees based on distance."},
+{k:["scholarship"],a:"Yes! First Graduate, SC/ST, BC/MBC Scholarship and Merit Scholarship available. Contact office for details."},
+{k:["exam","semester","results"],a:"We follow Anna University syllabus. 2 semesters per year. Internal exams + University exams."},
+{k:["contact","phone","email"],a:"Contact: Phone - 0422-1234567, Email - info@vsbcetc.edu.in"},
+{k:["canteen","food"],a:"Yes, Canteen and Mess available inside campus. Veg & Non-veg available."},
+{k:["library"],a:"Central Library with 20,000+ books, Digital Library, NPTEL videos available from 9 AM to 6 PM."},
+{k:["sports","ground"],a:"Yes, Big ground, Cricket, Football, Volleyball, Kabaddi. Annual Sports Meet conducted."},
+{k:["thank"],a:"You are Welcome! All the best. Anything else about VSBCETC?"},
+{k:["bye"],a:"Bye! Visit VSBCETC soon. Good luck!"}
+];
+const chat=document.getElementById('chat');
+const quick=document.getElementById('quick');
+function add(t,c){let d=document.createElement('div');d.className='msg '+c;d.innerText=t;chat.appendChild(d);chat.scrollTop=chat.scrollHeight}
+function find(q){q=q.toLowerCase();let best=null,score=0;for(let f of faqs){let s=0;f.k.forEach(w=>{if(q.includes(w))s++});if(s>score){score=s;best=f}}return best?best.a:"Sorry, I did not understand. Please try asking about Admission, Fees, Hostel, Placement, Courses. Or contact 0422-1234567."}
+function send(){let i=document.getElementById('inp');let v=i.value.trim();if(!v)return;add(v,'user');setTimeout(()=>add(find(v),'bot'),400);i.value=''}
+document.getElementById('inp').addEventListener('keypress',e=>{if(e.key==='Enter')send()});
+["Admission","Fees","Hostel","Placement","Courses"].forEach(t=>{let b=document.createElement('button');b.innerText=t;b.onclick=()=>{add(t,'user');add(find(t),'bot')};quick.appendChild(b)});
+add("Hello! I am VSBCETC Assistant. How can I help you? You can ask about Admission, Fees, Hostel, Placement.","bot");
+</script>
+</body>
+</html>
